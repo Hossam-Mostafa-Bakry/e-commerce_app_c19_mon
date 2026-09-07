@@ -1,3 +1,4 @@
+import 'package:ecommerce_app/core/network/api_result.dart';
 import 'package:ecommerce_app/features/auth/domain/repositories/auth_repositories.dart';
 
 /// Clean Arch ---> SOLID Principles
@@ -15,7 +16,7 @@ class SignInUseCase {
 
   SignInUseCase(this._authRepositories);
 
-  Future<void> call({
+  Future<ApiResult<bool>> execute({
     required String email,
     required String password,
   }) async {

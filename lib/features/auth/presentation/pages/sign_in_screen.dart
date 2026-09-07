@@ -16,7 +16,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../core/resources/font_manager.dart';
 import '../../../../core/resources/styles_manager.dart';
 
-
 /// Network [Web service]
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});
@@ -27,8 +26,9 @@ class SignInScreen extends StatefulWidget {
 
 class _SignInScreenState extends State<SignInScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _emailController = TextEditingController();
-  final _passwordController = TextEditingController();
+  final _emailController =
+      TextEditingController(text: "hossambakry200@gmail.com");
+  final _passwordController = TextEditingController(text: "Asdf@1234");
 
   @override
   Widget build(BuildContext context) {

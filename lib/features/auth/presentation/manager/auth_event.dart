@@ -13,3 +13,14 @@ class SignInEvent extends AuthEvent {
   @override
   List<Object?> get props => [];
 }
+
+class SignUpEvent extends AuthEvent {
+  final SignUpRequest data;
+
+  const SignUpEvent({required this.data});
+
+  @override
+  List<Object?> get props => [];
+}
+
+/// UI --> Bloc

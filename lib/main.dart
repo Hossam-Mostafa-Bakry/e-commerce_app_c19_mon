@@ -1,16 +1,23 @@
+import 'package:bloc/bloc.dart';
 import 'package:bot_toast/bot_toast.dart';
+import 'package:ecommerce_app/core/di/app_di.dart';
 import 'package:ecommerce_app/core/routes_manager/routes.dart';
+import 'package:ecommerce_app/core/service/loading_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import 'core/handler/observer/bloc_observer.dart';
 import 'core/routes_manager/route_generator.dart';
 
 /// Clean Architecture [Arch Design Pattern]
 
 /// Dependency Inversion Principle [SOILED PRINCIPLES]
 void main() {
+  Bloc.observer = MyBlocObserver();
+  AppDi.init();
   runApp(const MainApp());
+  configLoading();
 }
 
 class MainApp extends StatelessWidget {
@@ -26,7 +33,7 @@ class MainApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         home: child,
         onGenerateRoute: RouteGenerator.getRoute,
-        initialRoute: Routes.signInRoute,
+        initialRoute: Routes.initialRoute,
         builder: EasyLoading.init(
           builder: BotToastInit(),
         ),
