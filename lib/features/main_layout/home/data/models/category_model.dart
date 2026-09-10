@@ -15,3 +15,6 @@ class CategoryModel extends CategoryData {
     image: json["image"],
   );
 }
+
+
+/// Retrofit [DIO]

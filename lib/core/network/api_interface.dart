@@ -2,6 +2,7 @@ abstract class ApiInterface {
 
   /// Dio, Http
   ///
+  /// RestFull API
   Future<dynamic> get(
     String endpoint, {
     Map<String, dynamic>? queryParameters,

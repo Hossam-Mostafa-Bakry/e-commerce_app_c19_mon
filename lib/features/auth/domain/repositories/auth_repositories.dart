@@ -7,3 +7,6 @@ abstract class AuthRepositories {
 
   Future<ApiResult<bool>> signUp({required SignUpRequest data});
 }
+
+
+///       presentation | Repository | Data

@@ -13,6 +13,12 @@ import 'core/routes_manager/route_generator.dart';
 /// Clean Architecture [Arch Design Pattern]
 
 /// Dependency Inversion Principle [SOILED PRINCIPLES]
+///
+/// 1- Retrofit [DIO, HTTP]
+/// 2- Vibe Coding [Sign-In, Sign-Up]
+///
+/// search: voice, pagination, caching
+
 void main() {
   Bloc.observer = MyBlocObserver();
   AppDi.init();

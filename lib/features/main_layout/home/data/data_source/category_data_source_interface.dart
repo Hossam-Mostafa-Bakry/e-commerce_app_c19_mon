@@ -1,20 +1,17 @@
-import 'package:dio/dio.dart';
-import 'package:ecommerce_app/core/network/api_interface.dart';
-import 'package:ecommerce_app/core/network/end_points.dart';
+import 'package:ecommerce_app/features/main_layout/home/api/category_api_service.dart';
+import 'package:ecommerce_app/features/main_layout/home/data/models/category_response.dart';
 
 abstract class CategoryDataSourceInterface {
-  Future<Response> getCategories();
+  Future<CategoryResponse> getCategories();
 }
 
 class RemoteCategoryDataSource implements CategoryDataSourceInterface {
-  final ApiInterface _apiInterface;
+  final CategoryApiService _categoryApiService;
 
-  RemoteCategoryDataSource(this._apiInterface);
+  RemoteCategoryDataSource(this._categoryApiService);
 
   @override
-  Future<Response> getCategories() async {
-    return await _apiInterface.get(
-      EndPoints.categories,
-    );
+  Future<CategoryResponse> getCategories() async {
+    return await _categoryApiService.getCategories();
   }
 }

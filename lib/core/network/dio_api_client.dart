@@ -14,7 +14,7 @@ import 'package:ecommerce_app/core/network/api_logs_interceptors.dart';
 
 class DioApiClient implements ApiInterface {
 
-  final _dio = Dio(
+  final dio = Dio(
     BaseOptions(
       baseUrl: ApiConstants.baseURL,
       connectTimeout: const Duration(seconds: 20),
@@ -27,7 +27,7 @@ class DioApiClient implements ApiInterface {
   }
 
   void _interceptors() {
-    _dio.interceptors.addAll([
+    dio.interceptors.addAll([
       InterceptorsWrapper(
         onRequest: (RequestOptions options, RequestInterceptorHandler handler) {
           // Do something before request is sent.
@@ -62,7 +62,7 @@ class DioApiClient implements ApiInterface {
   @override
   Future<dynamic> delete(String endpoint,
       {Map<String, dynamic>? queryParameters}) async {
-    return await _dio.delete(
+    return await dio.delete(
       endpoint,
       queryParameters: queryParameters,
     );
@@ -71,14 +71,14 @@ class DioApiClient implements ApiInterface {
   @override
   Future<dynamic> get(String endpoint,
       {Map<String, dynamic>? queryParameters}) async {
-    return await _dio.get(endpoint, queryParameters: queryParameters);
+    return await dio.get(endpoint, queryParameters: queryParameters);
   }
 
   @override
   Future<dynamic> patch(String endpoint,
       {Map<String, dynamic>? body,
       Map<String, dynamic>? queryParameters}) async {
-    return await _dio.patch(
+    return await dio.patch(
       endpoint,
       data: body,
       queryParameters: queryParameters,
@@ -89,7 +89,7 @@ class DioApiClient implements ApiInterface {
   Future<dynamic> post(String endpoint,
       {Map<String, dynamic>? body,
       Map<String, dynamic>? queryParameters}) async {
-    return await _dio.post(
+    return await dio.post(
       endpoint,
       data: body,
       queryParameters: queryParameters,
@@ -100,7 +100,7 @@ class DioApiClient implements ApiInterface {
   Future<dynamic> put(String endpoint,
       {Map<String, dynamic>? body,
       Map<String, dynamic>? queryParameters}) async {
-    return await _dio.put(
+    return await dio.put(
       endpoint,
       data: body,
       queryParameters: queryParameters,

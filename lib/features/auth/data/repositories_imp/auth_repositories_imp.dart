@@ -17,24 +17,17 @@ class AuthRepositoriesImp implements AuthRepositories {
     required String email,
     required String password,
   }) async {
-    /// Call Data Source
-    /// Response
-    /// Success or Error
-    ///
-    // dartz Either<Left, Right>
-
     try {
       final response =
           await _authDataSource.signIn(email: email, password: password);
 
-      if (response.statusCode == 200) {
-
-        GetIt.I<AuthSharedPrefHandlerImp>().saveToken(response.data['token']);
+      if (response.token != null) {
+        GetIt.I<AuthSharedPrefHandlerImp>().saveToken(response.token!);
         return ApiResult.success(data: true);
       } else {
         final exception = ServerFailure(
-          statusCode: response.statusCode.toString(),
-          message: response.data['message'],
+          statusCode: '401',
+          message: response.message ?? 'Sign in failed',
         );
 
         return ApiResult.failure(exception: exception);
@@ -51,21 +44,15 @@ class AuthRepositoriesImp implements AuthRepositories {
 
   @override
   Future<ApiResult<bool>> signUp({required SignUpRequest data}) async {
-    /// Call Data Source
-    /// Response
-    /// Success or Error
-    ///
-    // dartz Either<Left, Right>
-
     try {
       final response = await _authDataSource.signUp(data: data);
 
-      if (response.statusCode == 201) {
+      if (response.message == 'success') {
         return ApiResult.success(data: true);
       } else {
         final exception = ServerFailure(
-          statusCode: response.statusCode.toString(),
-          message: response.data['message'],
+          statusCode: '400',
+          message: response.message ?? 'Sign up failed',
         );
 
         return ApiResult.failure(exception: exception);
