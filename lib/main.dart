@@ -19,6 +19,42 @@ import 'core/routes_manager/route_generator.dart';
 ///
 /// search: voice, pagination, caching
 
+
+/// 1- Prompt skills
+/// 2- Vibe-Coding AI-Agent [AI Tools] [specKit]
+/// 3- MCPs Server
+
+/// 1- Role:
+///   * your a senior flutter specialized on clean arch
+///
+/// 2- context
+///   * your working on e-commerce app using restFull api
+///   * clean architecture
+///   * take category feature reference
+///
+/// 3- Task [error]:
+///   * add favorite feature
+///   * add search feature on the favorite page
+///
+/// 4- constraints [constitution]:
+///   * follow the existing theme
+///   * don't use new package
+
+/// ------------------------------------------
+/// setup AI-Agent [claude] [codex] [cursor] [Antigravity] [windsurf]
+/// spec-kitAI-Agent [claude] [codex] [cursor] [Antigravity] [windsurf]
+///
+/// Rules
+
+/// speckit-continuation
+/// speckit-specify
+/// speckit-clarify
+/// speckit-plan
+/// speckit-Checklist
+/// speckit-tasks
+/// speckit-analyze
+/// speckit-implement
+
 void main() {
   Bloc.observer = MyBlocObserver();
   AppDi.init();
