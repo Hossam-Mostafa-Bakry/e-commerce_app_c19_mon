@@ -1,5 +1,7 @@
 import 'package:ecommerce_app/core/routes_manager/routes.dart';
 import 'package:ecommerce_app/features/auth/presentation/manager/auth_bloc.dart';
+import 'package:ecommerce_app/features/main_layout/home/presentation/manager/category_bloc.dart';
+import 'package:ecommerce_app/features/main_layout/favourite/presentation/manager/wishlist_bloc.dart';
 import 'package:ecommerce_app/features/auth/presentation/pages/sign_in_screen.dart';
 import 'package:ecommerce_app/features/auth/presentation/pages/sign_up_screen.dart';
 import 'package:ecommerce_app/features/cart/screens/cart_screen.dart';
@@ -18,13 +20,33 @@ class RouteGenerator {
       case Routes.cartRoute:
         return MaterialPageRoute(builder: (_) => const CartScreen());
       case Routes.mainRoute:
-        return MaterialPageRoute(builder: (_) => const MainLayout());
+        return MaterialPageRoute(
+            builder: (_) => MultiBlocProvider(
+                  providers: [
+                    BlocProvider(
+                      create: (context) =>
+                          CategoryBloc()..add(GetCategoriesEvent()),
+                    ),
+                    BlocProvider(
+                      create: (context) =>
+                          WishlistBloc()..add(GetWishlistEvent()),
+                    ),
+                  ],
+                  child: const MainLayout(),
+                ));
 
       case Routes.productsScreenRoute:
         return MaterialPageRoute(builder: (_) => const ProductsScreen());
 
       case Routes.productDetails:
-        return MaterialPageRoute(builder: (_) => const ProductDetails());
+        final args = settings.arguments as Map<String, dynamic>;
+        final productId = args['productId'] as String?;
+        final wishlistBloc = args['wishlistBloc'] as WishlistBloc;
+        return MaterialPageRoute(
+            builder: (_) => BlocProvider.value(
+                  value: wishlistBloc,
+                  child: ProductDetails(productId: productId),
+                ));
 
       case Routes.signInRoute:
         return MaterialPageRoute(

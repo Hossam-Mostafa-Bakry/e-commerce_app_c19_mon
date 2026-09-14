@@ -1,7 +1,9 @@
 import 'package:ecommerce_app/core/resources/assets_manager.dart';
 import 'package:ecommerce_app/core/resources/color_manager.dart';
 import 'package:ecommerce_app/core/resources/styles_manager.dart';
+import 'package:ecommerce_app/features/main_layout/favourite/presentation/manager/wishlist_bloc.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ProductCard extends StatelessWidget {
@@ -11,6 +13,7 @@ class ProductCard extends StatelessWidget {
   final String description;
   final double priceBeforeDiscound;
   final double rating;
+  final String? productId;
 
   const ProductCard({
     super.key,
@@ -20,6 +23,7 @@ class ProductCard extends StatelessWidget {
     required this.rating,
     required this.priceBeforeDiscound,
     required this.description,
+    this.productId,
   });
   String truncateTitle(String title) {
     List<String> words = title.split(' ');
@@ -92,33 +96,78 @@ class ProductCard extends StatelessWidget {
                       ),
                     ),
                   ),
-                  Positioned(
-                    top: height * 0.01,
-                    right: width * 0.02,
-                    child: Container(
-                      height: height * 0.036,
-                      width: width * 0.08,
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.2),
-                            spreadRadius: 2,
-                            blurRadius: 4,
-                            offset: const Offset(0, 2),
-                          ),
-                        ],
+                  if (productId != null)
+                    Positioned(
+                      top: height * 0.01,
+                      right: width * 0.02,
+                      child: BlocBuilder<WishlistBloc, WishlistState>(
+                        builder: (context, state) {
+                          final isWishlisted = state is WishlistLoaded &&
+                              state.productIds.contains(productId);
+                          return Container(
+                            height: height * 0.036,
+                            width: width * 0.08,
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              shape: BoxShape.circle,
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withOpacity(0.2),
+                                  spreadRadius: 2,
+                                  blurRadius: 4,
+                                  offset: const Offset(0, 2),
+                                ),
+                              ],
+                            ),
+                            child: InkWell(
+                              onTap: () {
+                                if (isWishlisted) {
+                                  context.read<WishlistBloc>().add(
+                                      RemoveFromWishlistEvent(productId!));
+                                } else {
+                                  context.read<WishlistBloc>().add(
+                                      AddToWishlistEvent(productId!));
+                                }
+                              },
+                              child: Image.asset(
+                                isWishlisted
+                                    ? IconsAssets.icClickedHeart
+                                    : IconsAssets.icWithList,
+                                color: ColorManager.primary,
+                              ),
+                            ),
+                          );
+                        },
                       ),
-                      child: InkWell(
-                        onTap: () {},
-                        child: Image.asset(
-                          IconsAssets.icWithList,
-                          color: ColorManager.primary,
+                    ),
+                  if (productId == null)
+                    Positioned(
+                      top: height * 0.01,
+                      right: width * 0.02,
+                      child: Container(
+                        height: height * 0.036,
+                        width: width * 0.08,
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          shape: BoxShape.circle,
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.2),
+                              spreadRadius: 2,
+                              blurRadius: 4,
+                              offset: const Offset(0, 2),
+                            ),
+                          ],
+                        ),
+                        child: InkWell(
+                          onTap: () {},
+                          child: Image.asset(
+                            IconsAssets.icWithList,
+                            color: ColorManager.primary,
+                          ),
                         ),
                       ),
                     ),
-                  ),
                 ],
               ),
             ),

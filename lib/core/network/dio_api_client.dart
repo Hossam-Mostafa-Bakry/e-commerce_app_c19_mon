@@ -1,7 +1,9 @@
 import 'package:dio/dio.dart';
+import 'package:ecommerce_app/core/handler/auth_handler/auth_shared_pref_handler_imp.dart';
 import 'package:ecommerce_app/core/network/api_constants.dart';
 import 'package:ecommerce_app/core/network/api_interface.dart';
 import 'package:ecommerce_app/core/network/api_logs_interceptors.dart';
+import 'package:get_it/get_it.dart';
 
 
 /// skills
@@ -29,13 +31,12 @@ class DioApiClient implements ApiInterface {
   void _interceptors() {
     dio.interceptors.addAll([
       InterceptorsWrapper(
-        onRequest: (RequestOptions options, RequestInterceptorHandler handler) {
-          // Do something before request is sent.
-          // If you want to resolve the request with custom data,
-          // you can resolve a `Response` using `handler.resolve(response)`.
-          // If you want to reject the request with a error message,
-          // you can reject with a `DioException` using `handler.reject(dioError)`
-          // .
+        onRequest: (RequestOptions options, RequestInterceptorHandler handler) async {
+          final authHandler = GetIt.I<AuthSharedPrefHandlerImp>();
+          final token = await authHandler.getToken();
+          if (token != null && token.isNotEmpty) {
+            options.headers['token'] = token;
+          }
           return handler.next(options);
         },
         onResponse: (Response response, ResponseInterceptorHandler handler) {

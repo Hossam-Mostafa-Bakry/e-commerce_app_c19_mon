@@ -2,6 +2,7 @@ import 'package:ecommerce_app/core/resources/assets_manager.dart';
 import 'package:ecommerce_app/core/resources/color_manager.dart';
 import 'package:ecommerce_app/core/resources/styles_manager.dart';
 import 'package:ecommerce_app/core/widget/custom_elevated_button.dart';
+import 'package:ecommerce_app/features/main_layout/favourite/presentation/manager/wishlist_bloc.dart';
 import 'package:ecommerce_app/features/product_details/presentation/widgets/product_color.dart';
 import 'package:ecommerce_app/features/product_details/presentation/widgets/product_description.dart';
 import 'package:ecommerce_app/features/product_details/presentation/widgets/product_item.dart';
@@ -10,14 +11,27 @@ import 'package:ecommerce_app/features/product_details/presentation/widgets/prod
 import 'package:ecommerce_app/features/product_details/presentation/widgets/product_size.dart';
 import 'package:ecommerce_app/features/product_details/presentation/widgets/product_slider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ProductDetails extends StatelessWidget {
-  const ProductDetails({super.key});
+  final String? productId;
+  const ProductDetails({super.key, this.productId});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return BlocListener<WishlistBloc, WishlistState>(
+      listener: (context, state) {
+        if (state is WishlistLoaded && state.errorMessage != null) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(state.errorMessage!),
+              backgroundColor: Colors.red,
+            ),
+          );
+        }
+      },
+      child: Scaffold(
       appBar: AppBar(
         centerTitle: true,
         title: Text(
@@ -38,6 +52,34 @@ class ProductDetails extends StatelessWidget {
                 Icons.shopping_cart_outlined,
                 color: ColorManager.primary,
               )),
+          if (productId != null)
+            BlocBuilder<WishlistBloc, WishlistState>(
+              builder: (context, state) {
+                final isWishlisted = state is WishlistLoaded &&
+                    state.productIds.contains(productId);
+                return IconButton(
+                  onPressed: () {
+                    if (isWishlisted) {
+                      context
+                          .read<WishlistBloc>()
+                          .add(RemoveFromWishlistEvent(productId!));
+                    } else {
+                      context
+                          .read<WishlistBloc>()
+                          .add(AddToWishlistEvent(productId!));
+                    }
+                  },
+                  icon: ImageIcon(
+                    AssetImage(
+                      isWishlisted
+                          ? IconsAssets.icClickedHeart
+                          : IconsAssets.icHeart,
+                    ),
+                    color: ColorManager.primary,
+                  ),
+                );
+              },
+            ),
         ],
       ),
       body: SingleChildScrollView(
@@ -131,6 +173,7 @@ class ProductDetails extends StatelessWidget {
           ]),
         ),
       ),
+    ),
     );
   }
 }

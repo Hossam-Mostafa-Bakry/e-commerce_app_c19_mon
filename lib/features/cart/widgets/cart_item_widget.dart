@@ -4,6 +4,8 @@ import 'package:ecommerce_app/core/resources/styles_manager.dart';
 import 'package:ecommerce_app/core/resources/values_manager.dart';
 import 'package:ecommerce_app/core/routes_manager/routes.dart';
 import 'package:ecommerce_app/core/widget/product_counter.dart';
+import 'package:ecommerce_app/features/main_layout/favourite/presentation/manager/wishlist_bloc.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:ecommerce_app/features/cart/widgets/color_and_size_cart_item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -22,6 +24,7 @@ class CartItemWidget extends StatelessWidget {
     required this.onIncrementTap,
     required this.onDecrementTap,
   });
+
   final String imagePath;
   final String title;
   final Color color;
@@ -32,6 +35,7 @@ class CartItemWidget extends StatelessWidget {
   final int quantity;
   final void Function(int value) onIncrementTap;
   final void Function(int value) onDecrementTap;
+
   @override
   Widget build(BuildContext context) {
     bool isPortrait =
@@ -39,7 +43,11 @@ class CartItemWidget extends StatelessWidget {
     var width = MediaQuery.of(context).size.width;
     var height = MediaQuery.of(context).size.height;
     return InkWell(
-      onTap: () => Navigator.pushNamed(context, Routes.productDetails),
+      onTap: () =>
+          Navigator.pushNamed(context, Routes.productDetails, arguments: {
+        'productId': null,
+        'wishlistBloc': context.read<WishlistBloc>(),
+      }),
       child: Container(
         height: isPortrait ? height * 0.14 : width * 0.23,
         decoration: BoxDecoration(

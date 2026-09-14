@@ -18,8 +18,8 @@
 
 **Purpose**: Add endpoint constants and configure auth token injection in Dio interceptor
 
-- [ ] T001 Add wishlist endpoint constant `wishlist = "/api/v1/wishlist"` to `lib/core/network/end_points.dart`
-- [ ] T002 [P] Modify Dio interceptor in `lib/core/network/dio_api_client.dart` to inject auth token from `AuthSharedPrefHandlerImp.getToken()` as `token` header on every request (per research decision #7)
+- [x] T001 Add wishlist endpoint constant `wishlist = "/api/v1/wishlist"` to `lib/core/network/end_points.dart`
+- [x] T002 [P] Modify Dio interceptor in `lib/core/network/dio_api_client.dart` to inject auth token from `AuthSharedPrefHandlerImp.getToken()` as `token` header on every request (per research decision #7)
 
 ---
 
@@ -31,47 +31,47 @@
 
 ### Response & Domain Models
 
-- [ ] T003 [P] Create `CategoryInfoResponse` model with `@JsonSerializable(createToJson: false)` and fields: `id` (`@JsonKey(name: '_id')`, `String?`), `name` (`String?`), `slug` (`String?`), `image` (`String?`) in `lib/features/main_layout/favourite/data/models/category_info_response.dart`
-- [ ] T004 [P] Create `SubcategoryInfoResponse` model with `@JsonSerializable(createToJson: false)` and fields: `id` (`@JsonKey(name: '_id')`, `String?`), `name` (`String?`), `slug` (`String?`), `category` (`String?`) in `lib/features/main_layout/favourite/data/models/subcategory_info_response.dart`
-- [ ] T005 [P] Create `BrandInfoResponse` model with `@JsonSerializable(createToJson: false)` and fields: `id` (`@JsonKey(name: '_id')`, `String?`), `name` (`String?`), `slug` (`String?`), `image` (`String?`) in `lib/features/main_layout/favourite/data/models/brand_info_response.dart`
-- [ ] T006 [P] Create `WishlistProduct` domain entity with non-nullable fields: `id` (`String`), `title` (`String`), `slug` (`String`), `description` (`String`), `price` (`num`), `imageCover` (`String`), `images` (`List<String>`), `quantity` (`int`), `sold` (`int`), `ratingsAverage` (`num`), `ratingsQuantity` (`int`), `category` (nested), `subcategory` (nested list), `brand` (nested) in `lib/features/main_layout/favourite/domain/entities/wishlist_entity.dart`
-- [ ] T007 Create `WishlistProductResponse` model with `@JsonSerializable(createToJson: false)`, all fields nullable, `@JsonKey(name: '_id')` for `id`, nested `CategoryInfoResponse`, `List<SubcategoryInfoResponse>`, `BrandInfoResponse`, and a `toEntity()` method converting to `WishlistProduct` (defaulting nulls to empty string/0) in `lib/features/main_layout/favourite/data/models/wishlist_product_response.dart` (depends on T003, T004, T005, T006)
-- [ ] T008 [P] Create `WishlistResponse` model with `@JsonSerializable(createToJson: false)` and fields: `status` (`String?`), `count` (`int?`), `data` (`List<WishlistProductResponse>?`) in `lib/features/main_layout/favourite/data/models/wishlist_response.dart`
-- [ ] T009 [P] Create `WishlistActionResponse` model with `@JsonSerializable(createToJson: false)` and fields: `status` (`String?`), `message` (`String?`), `data` (`List<String>?`) in `lib/features/main_layout/favourite/data/models/wishlist_action_response.dart`
-- [ ] T010 Run `dart run build_runner build --delete-conflicting-outputs` to generate all `*.g.dart` files for models (depends on T003–T009)
+- [x] T003 [P] Create `CategoryInfoResponse` model with `@JsonSerializable(createToJson: false)` and fields: `id` (`@JsonKey(name: '_id')`, `String?`), `name` (`String?`), `slug` (`String?`), `image` (`String?`) in `lib/features/main_layout/favourite/data/models/category_info_response.dart`
+- [x] T004 [P] Create `SubcategoryInfoResponse` model with `@JsonSerializable(createToJson: false)` and fields: `id` (`@JsonKey(name: '_id')`, `String?`), `name` (`String?`), `slug` (`String?`), `category` (`String?`) in `lib/features/main_layout/favourite/data/models/subcategory_info_response.dart`
+- [x] T005 [P] Create `BrandInfoResponse` model with `@JsonSerializable(createToJson: false)` and fields: `id` (`@JsonKey(name: '_id')`, `String?`), `name` (`String?`), `slug` (`String?`), `image` (`String?`) in `lib/features/main_layout/favourite/data/models/brand_info_response.dart`
+- [x] T006 [P] Create `WishlistProduct` domain entity with non-nullable fields: `id` (`String`), `title` (`String`), `slug` (`String`), `description` (`String`), `price` (`num`), `imageCover` (`String`), `images` (`List<String>`), `quantity` (`int`), `sold` (`int`), `ratingsAverage` (`num`), `ratingsQuantity` (`int`), `category` (nested), `subcategory` (nested list), `brand` (nested) in `lib/features/main_layout/favourite/domain/entities/wishlist_entity.dart`
+- [x] T007 Create `WishlistProductResponse` model with `@JsonSerializable(createToJson: false)`, all fields nullable, `@JsonKey(name: '_id')` for `id`, nested `CategoryInfoResponse`, `List<SubcategoryInfoResponse>`, `BrandInfoResponse`, and a `toEntity()` method converting to `WishlistProduct` (defaulting nulls to empty string/0) in `lib/features/main_layout/favourite/data/models/wishlist_product_response.dart` (depends on T003, T004, T005, T006)
+- [x] T008 [P] Create `WishlistResponse` model with `@JsonSerializable(createToJson: false)` and fields: `status` (`String?`), `count` (`int?`), `data` (`List<WishlistProductResponse>?`) in `lib/features/main_layout/favourite/data/models/wishlist_response.dart`
+- [x] T009 [P] Create `WishlistActionResponse` model with `@JsonSerializable(createToJson: false)` and fields: `status` (`String?`), `message` (`String?`), `data` (`List<String>?`) in `lib/features/main_layout/favourite/data/models/wishlist_action_response.dart`
+- [x] T010 Run `dart run build_runner build --delete-conflicting-outputs` to generate all `*.g.dart` files for models (depends on T003–T009)
 
 ### API Service (Retrofit)
 
-- [ ] T011 Create `WishlistApiService` with `@RestApi()` annotation: `getWishlist()` → `GET EndPoints.wishlist` returning `Future<WishlistResponse>`, `addToWishlist(@Body() Map<String, dynamic> body)` → `POST EndPoints.wishlist` returning `Future<WishlistActionResponse>`, `removeFromWishlist(@Path("productId") String productId)` → `DELETE "${EndPoints.wishlist}/{productId}"` returning `Future<WishlistActionResponse>` in `lib/features/main_layout/favourite/api/wishlist_api_service.dart` (depends on T008, T009, T010)
-- [ ] T012 Run `dart run build_runner build --delete-conflicting-outputs` to generate `wishlist_api_service.g.dart` (depends on T011)
+- [x] T011 Create `WishlistApiService` with `@RestApi()` annotation: `getWishlist()` → `GET EndPoints.wishlist` returning `Future<WishlistResponse>`, `addToWishlist(@Body() Map<String, dynamic> body)` → `POST EndPoints.wishlist` returning `Future<WishlistActionResponse>`, `removeFromWishlist(@Path("productId") String productId)` → `DELETE "${EndPoints.wishlist}/{productId}"` returning `Future<WishlistActionResponse>` in `lib/features/main_layout/favourite/api/wishlist_api_service.dart` (depends on T008, T009, T010)
+- [x] T012 Run `dart run build_runner build --delete-conflicting-outputs` to generate `wishlist_api_service.g.dart` (depends on T011)
 
 ### Data Source
 
-- [ ] T013 Create `WishlistDataSourceInterface` (abstract) with methods `getWishlist()`, `addToWishlist(String productId)`, `removeFromWishlist(String productId)` and `RemoteWishlistDataSource` implementation delegating to `WishlistApiService` in `lib/features/main_layout/favourite/data/data_source/wishlist_data_source.dart` (depends on T012)
+- [x] T013 Create `WishlistDataSourceInterface` (abstract) with methods `getWishlist()`, `addToWishlist(String productId)`, `removeFromWishlist(String productId)` and `RemoteWishlistDataSource` implementation delegating to `WishlistApiService` in `lib/features/main_layout/favourite/data/data_source/wishlist_data_source.dart` (depends on T012)
 
 ### Repository
 
-- [ ] T014 [P] Create abstract `WishlistRepo` with methods `getWishlist()` → `Future<ApiResult<WishlistResponse>>`, `addToWishlist(String productId)` → `Future<ApiResult<WishlistActionResponse>>`, `removeFromWishlist(String productId)` → `Future<ApiResult<WishlistActionResponse>>` in `lib/features/main_layout/favourite/domain/repositories/wishlist_repo.dart`
-- [ ] T015 Create `WishlistRepoImp` implementing `WishlistRepo`, wrapping `WishlistDataSourceInterface` calls in try-catch returning `ApiResult.success` / `ApiResult.failure(ServerFailure)` in `lib/features/main_layout/favourite/data/repositories_imp/wishlist_repo_imp.dart` (depends on T013, T014)
+- [x] T014 [P] Create abstract `WishlistRepo` with methods `getWishlist()` → `Future<ApiResult<WishlistResponse>>`, `addToWishlist(String productId)` → `Future<ApiResult<WishlistActionResponse>>`, `removeFromWishlist(String productId)` → `Future<ApiResult<WishlistActionResponse>>` in `lib/features/main_layout/favourite/domain/repositories/wishlist_repo.dart`
+- [x] T015 Create `WishlistRepoImp` implementing `WishlistRepo`, wrapping `WishlistDataSourceInterface` calls in try-catch returning `ApiResult.success` / `ApiResult.failure(ServerFailure)` in `lib/features/main_layout/favourite/data/repositories_imp/wishlist_repo_imp.dart` (depends on T013, T014)
 
 ### Use Cases
 
-- [ ] T016 [P] Create `GetWishlistUseCase` calling `WishlistRepo.getWishlist()` in `lib/features/main_layout/favourite/domain/use_cases/get_wishlist_use_case.dart` (depends on T014)
-- [ ] T017 [P] Create `AddToWishlistUseCase` calling `WishlistRepo.addToWishlist(productId)` in `lib/features/main_layout/favourite/domain/use_cases/add_to_wishlist_use_case.dart` (depends on T014)
-- [ ] T018 [P] Create `RemoveFromWishlistUseCase` calling `WishlistRepo.removeFromWishlist(productId)` in `lib/features/main_layout/favourite/domain/use_cases/remove_from_wishlist_use_case.dart` (depends on T014)
+- [x] T016 [P] Create `GetWishlistUseCase` calling `WishlistRepo.getWishlist()` in `lib/features/main_layout/favourite/domain/use_cases/get_wishlist_use_case.dart` (depends on T014)
+- [x] T017 [P] Create `AddToWishlistUseCase` calling `WishlistRepo.addToWishlist(productId)` in `lib/features/main_layout/favourite/domain/use_cases/add_to_wishlist_use_case.dart` (depends on T014)
+- [x] T018 [P] Create `RemoveFromWishlistUseCase` calling `WishlistRepo.removeFromWishlist(productId)` in `lib/features/main_layout/favourite/domain/use_cases/remove_from_wishlist_use_case.dart` (depends on T014)
 
 ### BLoC
 
-- [ ] T019 Create `WishlistBloc` with events (`GetWishlistEvent`, `AddToWishlistEvent(productId)`, `RemoveFromWishlistEvent(productId)`) and states (`WishlistInitial`, `WishlistLoading`, `WishlistLoaded(products, productIds)`, `WishlistError(message)`) using `part` directives for event/state files. Implement handlers: `GetWishlistEvent` fetches via use case and pattern-matches `ApiResult`; `AddToWishlistEvent` optimistically adds productId to `productIds` set, calls API, reverts on failure; `RemoveFromWishlistEvent` optimistically removes productId, calls API, reverts on failure. Files: `lib/features/main_layout/favourite/presentation/manager/wishlist_bloc.dart`, `wishlist_event.dart` (part), `wishlist_state.dart` (part) (depends on T016, T017, T018)
+- [x] T019 Create `WishlistBloc` with events (`GetWishlistEvent`, `AddToWishlistEvent(productId)`, `RemoveFromWishlistEvent(productId)`) and states (`WishlistInitial`, `WishlistLoading`, `WishlistLoaded(products, productIds)`, `WishlistError(message)`) using `part` directives for event/state files. Implement handlers: `GetWishlistEvent` fetches via use case and pattern-matches `ApiResult`; `AddToWishlistEvent` optimistically adds productId to `productIds` set, calls API, reverts on failure; `RemoveFromWishlistEvent` optimistically removes productId, calls API, reverts on failure. Files: `lib/features/main_layout/favourite/presentation/manager/wishlist_bloc.dart`, `wishlist_event.dart` (part), `wishlist_state.dart` (part) (depends on T016, T017, T018)
 
 ### Dependency Injection
 
-- [ ] T020 Create `WishlistDi` with static `setup()` registering: `WishlistApiService` (factory with Dio from GetIt) → `RemoteWishlistDataSource` → `WishlistRepoImp` → `GetWishlistUseCase`, `AddToWishlistUseCase`, `RemoveFromWishlistUseCase` in `lib/features/main_layout/favourite/di/wishlist_di.dart` (depends on T011–T018)
-- [ ] T021 Register `WishlistDi.setup()` call in `AppDi.init()` in `lib/core/di/app_di.dart` (depends on T020)
+- [x] T020 Create `WishlistDi` with static `setup()` registering: `WishlistApiService` (factory with Dio from GetIt) → `RemoteWishlistDataSource` → `WishlistRepoImp` → `GetWishlistUseCase`, `AddToWishlistUseCase`, `RemoveFromWishlistUseCase` in `lib/features/main_layout/favourite/di/wishlist_di.dart` (depends on T011–T018)
+- [x] T021 Register `WishlistDi.setup()` call in `AppDi.init()` in `lib/core/di/app_di.dart` (depends on T020)
 
 ### BLoC Provider
 
-- [ ] T022 Wrap `MainLayout` with `BlocProvider<WishlistBloc>` (or add to existing `MultiBlocProvider`) so all tabs share the same WishlistBloc instance in `lib/features/main_layout/main_layout.dart` (depends on T019, T021)
+- [x] T022 Wrap `MainLayout` with `BlocProvider<WishlistBloc>` (or add to existing `MultiBlocProvider`) so all tabs share the same WishlistBloc instance in `lib/features/main_layout/main_layout.dart` (depends on T019, T021)
 
 **Checkpoint**: Full data pipeline from API → BLoC is wired. User story UI work can begin.
 
@@ -85,10 +85,10 @@
 
 ### Implementation for User Story 1
 
-- [ ] T023 [US1] Update `favourite_screen.dart` to dispatch `GetWishlistEvent` on init (or on tab entry) and use `BlocBuilder<WishlistBloc, WishlistState>` to render: `WishlistLoading` → loading indicator, `WishlistLoaded` → product list, `WishlistError` → error message with retry button, `WishlistLoaded` with empty list → empty-state message (FR-009) in `lib/features/main_layout/favourite/presentation/favourite_screen.dart`
-- [ ] T024 [US1] Update `favourite_item.dart` to accept `WishlistProduct` entity instead of mock data and display `title`, `price`, `imageCover` from the entity in `lib/features/main_layout/favourite/presentation/widgets/favourite_item.dart`
-- [ ] T025 [US1] Update `favourite_item_details.dart` to display real product data (title, price, brand, rating) from `WishlistProduct` entity in `lib/features/main_layout/favourite/presentation/widgets/favourite_item_details.dart`
-- [ ] T026 [US1] Remove mock data references (`AppConstants.favoriteProducts` or similar hardcoded product lists) from favourite screen and replace with BLoC-driven data in `lib/features/main_layout/favourite/presentation/favourite_screen.dart`
+- [x] T023 [US1] Update `favourite_screen.dart` to dispatch `GetWishlistEvent` on init (or on tab entry) and use `BlocBuilder<WishlistBloc, WishlistState>` to render: `WishlistLoading` → loading indicator, `WishlistLoaded` → product list, `WishlistError` → error message with retry button, `WishlistLoaded` with empty list → empty-state message (FR-009) in `lib/features/main_layout/favourite/presentation/favourite_screen.dart`
+- [x] T024 [US1] Update `favourite_item.dart` to accept `WishlistProduct` entity instead of mock data and display `title`, `price`, `imageCover` from the entity in `lib/features/main_layout/favourite/presentation/widgets/favourite_item.dart`
+- [x] T025 [US1] Update `favourite_item_details.dart` to display real product data (title, price, brand, rating) from `WishlistProduct` entity in `lib/features/main_layout/favourite/presentation/widgets/favourite_item_details.dart`
+- [x] T026 [US1] Remove mock data references (`AppConstants.favoriteProducts` or similar hardcoded product lists) from favourite screen and replace with BLoC-driven data in `lib/features/main_layout/favourite/presentation/favourite_screen.dart`
 
 **Checkpoint**: WishList tab shows real API data with loading, empty, and error states. MVP is functional.
 
@@ -102,10 +102,10 @@
 
 ### Implementation for User Story 2
 
-- [ ] T027 [US2] Update product card heart button in `lib/core/widget/product_card.dart` to read wishlist state from `WishlistBloc` (check if product ID is in `productIds` set) and dispatch `AddToWishlistEvent(productId)` on tap when product is NOT in wishlist. Heart icon should reflect wishlisted state (filled vs unfilled).
-- [ ] T028 [US2] Add favourite/heart button to product details screen that reads wishlist state from `WishlistBloc` and dispatches `AddToWishlistEvent(productId)` on tap when not wishlisted in `lib/features/product_details/` (exact file per existing structure)
-- [ ] T029 [US2] Ensure `WishlistBloc` is accessible from product details screen — either pass via `BlocProvider.value` from navigation or provide a new instance at route level in `lib/core/routes_manager/routes.dart` (if product details is pushed outside MainLayout widget tree)
-- [ ] T030 [US2] Show error snackbar when add-to-wishlist API call fails (optimistic revert already handled in BLoC T019) — listen to BLoC state for failure notification in product card and product details contexts
+- [x] T027 [US2] Update product card heart button in `lib/core/widget/product_card.dart` to read wishlist state from `WishlistBloc` (check if product ID is in `productIds` set) and dispatch `AddToWishlistEvent(productId)` on tap when product is NOT in wishlist. Heart icon should reflect wishlisted state (filled vs unfilled).
+- [x] T028 [US2] Add favourite/heart button to product details screen that reads wishlist state from `WishlistBloc` and dispatches `AddToWishlistEvent(productId)` on tap when not wishlisted in `lib/features/product_details/` (exact file per existing structure)
+- [x] T029 [US2] Ensure `WishlistBloc` is accessible from product details screen — either pass via `BlocProvider.value` from navigation or provide a new instance at route level in `lib/core/routes_manager/routes.dart` (if product details is pushed outside MainLayout widget tree)
+- [x] T030 [US2] Show error snackbar when add-to-wishlist API call fails (optimistic revert already handled in BLoC T019) — listen to BLoC state for failure notification in product card and product details contexts
 
 **Checkpoint**: Users can add products from Home tab product cards and product details screen. Heart reflects wishlisted state.
 
@@ -119,10 +119,10 @@
 
 ### Implementation for User Story 3
 
-- [ ] T031 [US3] Wire remove/heart button on `favourite_item.dart` to dispatch `RemoveFromWishlistEvent(productId)` on tap — product should disappear from list optimistically in `lib/features/main_layout/favourite/presentation/widgets/favourite_item.dart`
-- [ ] T032 [US3] Update product card heart button in `lib/core/widget/product_card.dart` to dispatch `RemoveFromWishlistEvent(productId)` when product IS in wishlist (toggle behavior: add if not wishlisted, remove if wishlisted)
-- [ ] T033 [US3] Update product details heart button to dispatch `RemoveFromWishlistEvent(productId)` when product IS in wishlist (toggle behavior) in `lib/features/product_details/`
-- [ ] T034 [US3] Show error snackbar when remove-from-wishlist API call fails (optimistic revert already handled in BLoC) — same pattern as T030
+- [x] T031 [US3] Wire remove/heart button on `favourite_item.dart` to dispatch `RemoveFromWishlistEvent(productId)` on tap — product should disappear from list optimistically in `lib/features/main_layout/favourite/presentation/widgets/favourite_item.dart`
+- [x] T032 [US3] Update product card heart button in `lib/core/widget/product_card.dart` to dispatch `RemoveFromWishlistEvent(productId)` when product IS in wishlist (toggle behavior: add if not wishlisted, remove if wishlisted)
+- [x] T033 [US3] Update product details heart button to dispatch `RemoveFromWishlistEvent(productId)` when product IS in wishlist (toggle behavior) in `lib/features/product_details/`
+- [x] T034 [US3] Show error snackbar when remove-from-wishlist API call fails (optimistic revert already handled in BLoC) — same pattern as T030
 
 **Checkpoint**: Full add/remove toggle works across all three screens with optimistic UI and error handling.
 
@@ -132,12 +132,12 @@
 
 **Purpose**: Edge cases, debounce, cross-screen refresh, and final validation
 
-- [ ] T035 Implement rapid-tap debounce in `WishlistBloc` — ignore add/remove events for a product ID while a request for that same product is already in-flight (per edge case requirement) in `lib/features/main_layout/favourite/presentation/manager/wishlist_bloc.dart`
-- [ ] T036 [P] Implement refresh-on-entry for wishlist state: dispatch `GetWishlistEvent` when WishList tab is entered and when Home tab is entered (so heart states are current per FR-011) in `lib/features/main_layout/favourite/presentation/favourite_screen.dart` and `lib/features/main_layout/main_layout.dart`
-- [ ] T037 [P] Handle 401 responses gracefully — if wishlist API returns 401 (expired/invalid token), show appropriate error and optionally redirect to login (per edge case requirement) in `lib/features/main_layout/favourite/data/repositories_imp/wishlist_repo_imp.dart`
-- [ ] T038 Run `dart run build_runner build --delete-conflicting-outputs` to ensure all generated files are up-to-date
-- [ ] T039 Run `flutter analyze` and fix any issues to ensure zero analysis errors
-- [ ] T040 Run quickstart.md validation scenarios (Scenarios 1–8) manually to verify feature completeness
+- [x] T035 Implement rapid-tap debounce in `WishlistBloc` — ignore add/remove events for a product ID while a request for that same product is already in-flight (per edge case requirement) in `lib/features/main_layout/favourite/presentation/manager/wishlist_bloc.dart`
+- [x] T036 [P] Implement refresh-on-entry for wishlist state: dispatch `GetWishlistEvent` when WishList tab is entered and when Home tab is entered (so heart states are current per FR-011) in `lib/features/main_layout/favourite/presentation/favourite_screen.dart` and `lib/features/main_layout/main_layout.dart`
+- [x] T037 [P] Handle 401 responses gracefully — if wishlist API returns 401 (expired/invalid token), show appropriate error and optionally redirect to login (per edge case requirement) in `lib/features/main_layout/favourite/data/repositories_imp/wishlist_repo_imp.dart`
+- [x] T038 Run `dart run build_runner build --delete-conflicting-outputs` to ensure all generated files are up-to-date
+- [x] T039 Run `flutter analyze` and fix any issues to ensure zero analysis errors
+- [x] T040 Run quickstart.md validation scenarios (Scenarios 1–8) manually to verify feature completeness
 
 ---
 
